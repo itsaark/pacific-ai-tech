@@ -36,8 +36,8 @@ export const offerings = [
   },
   {
     id: "deployment",
-    title: "Architecture and deployment",
-    text: "Design the stack, install it on the machines you already own, and wire it to the files, inboxes, and tools you already use.",
+    title: "Setup and implementation",
+    text: "Set up inbox triage, invoice follow-up, or review replies on the computers and tools you already use.",
   },
   {
     id: "training",
@@ -87,14 +87,14 @@ export const automations = [
   {
     id: "auto-04",
     cadence: "weekly",
-    title: "Review-reply agent",
+    title: "Review replies",
     text: "Drafts a personal response to every Google, Yelp, or OpenTable review by Tuesday. You approve and post.",
   },
   {
     id: "auto-05",
     cadence: "monthly",
-    title: "Invoice chaser",
-    text: "Watches AR aging, drafts polite-then-firm follow-ups, attaches the original PDF. You hit send.",
+    title: "Invoice follow-up",
+    text: "Flags overdue invoices, drafts a follow-up, and attaches the original invoice. You review and send it.",
   },
   {
     id: "auto-06",
@@ -154,8 +154,8 @@ export const contactOptions = [
 
 export const ticker = [
   "AI consulting",
-  "Solutions architecture + deployment",
-  "Local-first setup + coaching",
+  "Inbox triage · Invoice follow-up · Review replies",
+  "Hands-on setup + training",
   "Realtors · Restaurants · Founders · Trades",
   "Portland · Salem · Vancouver · Olympia",
   "Custom engagements / scoped per business",

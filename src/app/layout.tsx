@@ -3,6 +3,7 @@ import "./globals.css";
 import { Geist, JetBrains_Mono, Newsreader } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { GoogleMeasurement } from "@/components/analytics/google-measurement";
+import { siteUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
@@ -17,43 +18,13 @@ const newsreader = Newsreader({
   style: ["normal", "italic"],
 });
 
-const siteUrl = "https://www.pacificaitech.com";
-const siteDescription =
-  "Practical AI consulting, workflow implementation, and AI agent deployment for small businesses across Oregon, Washington, and Idaho, available virtually or on-site.";
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: "Pacific AI Tech - Portland AI Consultant & AI Solutions",
     template: "%s | Pacific AI Tech",
   },
-  description: siteDescription,
   applicationName: "Pacific AI Tech",
-  keywords: [
-    "Pacific AI Tech",
-    "AI consulting",
-    "AI solutions architect",
-    "AI deployment",
-    "AI agent setup",
-    "AI agent training",
-    "AI setup help",
-    "Hermes Agent setup",
-    "small business automation",
-    "local-first AI",
-    "AI help Portland",
-    "AI setup Portland",
-    "AI consulting Portland",
-    "AI consultant Portland",
-    "Greater Portland AI consultant",
-    "small business AI consultant Portland",
-    "Portland AI consultant",
-    "Vancouver AI automation",
-    "Pacific Northwest AI automation",
-    "virtual AI consulting",
-    "remote AI consultant Oregon Washington",
-    "Idaho AI consulting",
-    "Boise AI consultant",
-  ],
   authors: [{ name: "Pacific AI Tech", url: siteUrl }],
   creator: "Pacific AI Tech",
   publisher: "Pacific AI Tech",
@@ -70,31 +41,6 @@ export const metadata: Metadata = {
         type: "image/png",
       },
     ],
-  },
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    title: "Pacific AI Tech - Portland AI Consultant & AI Solutions",
-    description: siteDescription,
-    url: "/",
-    siteName: "Pacific AI Tech",
-    locale: "en_US",
-    type: "website",
-    images: [
-      {
-        url: "/pacific-ai-tech/img/roses.jpeg",
-        width: 1280,
-        height: 853,
-        alt: "Pacific AI Tech local AI agent setup and training in the Pacific Northwest",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Pacific AI Tech - Portland AI Consultant & AI Solutions",
-    description: siteDescription,
-    images: ["/pacific-ai-tech/img/roses.jpeg"],
   },
   robots: {
     index: true,

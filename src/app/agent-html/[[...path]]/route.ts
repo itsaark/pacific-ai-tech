@@ -26,6 +26,7 @@ function withoutHydrationScripts(html: string) {
       /<link\b(?=[^>]*rel=["'](?:modulepreload|preload)["'])(?=[^>]*(?:as=["']script["']|href=["'][^"']+\.js(?:[?"'])))[^>]*>/gi,
       "",
     )
+    .replace(/<meta name="next-size-adjust" content=""\s*\/?>/g, "")
     .replace(/<div hidden=""><!--\$--><!--\/\$--><\/div>/g, "")
     .replace(/<!--\$!?-->|<!--\/\$-->/g, "");
 }

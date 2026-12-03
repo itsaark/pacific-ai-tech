@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
@@ -21,16 +22,43 @@ import { caseStudies } from "@/lib/case-studies";
 import { clients, offerings, ticker } from "@/lib/marketing-content";
 import {
   bookingUrl,
+  businessAddress,
   businessPhone,
   businessPhoneDisplay,
   businessPhoneHref,
   businessId,
   contactEmail,
   greaterPortlandSchemaAreas,
+  schedulerUrl,
   serviceDescription,
   siteUrl,
   websiteId,
 } from "@/lib/site";
+
+const pageTitle = "Pacific AI Tech - Portland AI Consultant & AI Solutions";
+const pageDescription =
+  "Pacific AI Tech helps Portland small businesses sort email, follow up on invoices, and draft review replies with hands-on AI consulting and training.";
+const socialImage = "/pacific-ai-tech/img/roses.jpeg";
+
+export const metadata: Metadata = {
+  description: pageDescription,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: pageTitle,
+    description: pageDescription,
+    url: "/",
+    siteName: "Pacific AI Tech",
+    locale: "en_US",
+    type: "website",
+    images: [{ url: socialImage, width: 1280, height: 853, alt: "Portland roses" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: pageTitle,
+    description: pageDescription,
+    images: [socialImage],
+  },
+};
 
 const featuredStudies = caseStudies.slice(0, 2);
 
@@ -60,26 +88,27 @@ const jsonLd = {
       foundingDate: "2025",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "1825 SW Broadway",
-        addressLocality: "Portland",
-        addressRegion: "OR",
-        postalCode: "97201",
-        addressCountry: "US",
+        ...businessAddress,
       },
       areaServed: [
         ...greaterPortlandSchemaAreas,
         { "@type": "City", name: "Salem, Oregon" },
+        { "@type": "City", name: "Keizer, Oregon" },
         { "@type": "City", name: "Olympia, Washington" },
         { "@type": "City", name: "Boise, Idaho" },
         { "@type": "State", name: "Idaho" },
         { "@type": "AdministrativeArea", name: "Pacific Northwest" },
       ],
+      potentialAction: {
+        "@type": "ReserveAction",
+        name: "Book a free 30-minute AI assessment",
+        target: schedulerUrl,
+      },
       knowsAbout: [
         "AI consulting",
-        "AI solutions architecture",
-        "AI agent deployment",
-        "small business workflow automation",
-        "local-first AI",
+        "Inbox triage",
+        "Invoice follow-up",
+        "Review replies",
         "AI training",
       ],
       founder: {
@@ -107,8 +136,8 @@ const jsonLd = {
       "@type": "WebPage",
       "@id": `${siteUrl}/#webpage`,
       url: `${siteUrl}/`,
-      name: "Pacific AI Tech - Portland AI Consultant & AI Solutions",
-      description: serviceDescription,
+      name: pageTitle,
+      description: pageDescription,
       isPartOf: { "@id": websiteId },
       about: { "@id": businessId },
       primaryImageOfPage: {
@@ -137,7 +166,7 @@ const jsonLd = {
       provider: { "@id": businessId },
       areaServed: greaterPortlandSchemaAreas,
       description:
-        "Architecture and deployment of AI agent stacks and custom automations on client-owned machines, built around the client's actual workflows.",
+        "Set up AI tools on the client's computers to sort email, draft replies, and follow up on overdue invoices.",
     },
     {
       "@type": "Service",
@@ -171,14 +200,13 @@ export default function Home() {
           <div className="pat-hero-text">
             <div>
               <h1 id="hero-title">
-                We build{" "}
-                <span className="pat-underlined">AI solutions</span> for small
-                businesses.
+                <span className="pat-underlined">AI consulting</span> for Portland
+                small businesses.
               </h1>
               <p className="pat-lede pat-hero-lede">
-                AI consulting, hands-on: we study your workflows, design the
-                right AI systems, deploy them on your machines, and teach your
-                team to run them with confidence.
+                We help you sort your inbox, follow up on overdue invoices,
+                and draft replies to customer reviews. We set up the tools
+                and show your team how to use them.
               </p>
               <div className="pat-hero-actions">
                 <CtaButton href={bookingUrl}>Book a consultation</CtaButton>
@@ -215,7 +243,7 @@ export default function Home() {
           </div>
           <FramedImage
             src="/pacific-ai-tech/img/river.jpg"
-            alt="Forest river under a blue sky rendered in ASCII"
+            alt=""
             sizes="(max-width: 900px) 100vw, 50vw"
             preload
             className="pat-hero-image"
@@ -355,7 +383,7 @@ export default function Home() {
           </div>
           <FramedImage
             src="/pacific-ai-tech/img/tulips.jpeg"
-            alt="Wooden Shoe tulip fields rendered in ASCII"
+            alt=""
             sizes="(max-width: 900px) 100vw, 50vw"
             className="pat-showcase-image"
           />
@@ -366,7 +394,7 @@ export default function Home() {
         <section className="pat-region" aria-labelledby="region-title">
           <FramedImage
             src="/pacific-ai-tech/img/bridge.jpeg"
-            alt="Portland's Steel Bridge with cherry blossoms in ASCII"
+            alt=""
             sizes="(max-width: 900px) 100vw, 50vw"
             className="pat-region-image"
           />
@@ -379,7 +407,7 @@ export default function Home() {
             </h2>
             <p className="pat-lede">
               On-site in Greater Portland. Virtual across Oregon, Washington,
-              and Idaho, including smaller cities and rural counties.
+              and Idaho, including Salem, Keizer, and rural communities.
             </p>
             <div className="pat-close-inline-links">
               <Link className="pat-source-link" href="/portland-ai-consultant">

@@ -149,7 +149,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: "8 min read",
     heroImage: {
       src: "/pacific-ai-tech/img/blog/property-management-tenant-communication-automation-ascii.jpg",
-      alt: "ASCII-style image of a hand holding a set of property keys",
+      alt: "A hand holding a set of property keys",
       width: 1920,
       height: 1281,
       caption:

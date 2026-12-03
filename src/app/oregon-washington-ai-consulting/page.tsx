@@ -32,17 +32,6 @@ export const metadata: Metadata = {
   alternates: {
     canonical: regionalConsultingPath,
   },
-  keywords: [
-    "Oregon AI consulting",
-    "Washington AI consulting",
-    "Oregon AI consultant",
-    "Washington small business AI",
-    "Eugene AI consultant",
-    "Salem AI consulting",
-    "Bend AI consultant",
-    "Spokane AI consulting",
-    "virtual AI consulting Oregon Washington",
-  ],
   openGraph: {
     title: pageTitle,
     description: pageDescription,

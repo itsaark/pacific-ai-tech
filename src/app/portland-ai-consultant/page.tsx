@@ -18,6 +18,7 @@ import { ConsultationForm } from "@/components/consultation-form";
 import { caseStudies } from "@/lib/case-studies";
 import {
   bookingPageUrl,
+  businessAddress,
   businessPhone,
   businessPhoneDisplay,
   businessPhoneHref,
@@ -37,7 +38,7 @@ import {
 
 const assessmentLink = `#${portlandAssessmentId}`;
 const pageDescription =
-  "Portland AI consulting for small businesses that want to answer customers faster and spend less time on repeat tasks. Book a free 30-min assessment.";
+  "Portland AI consulting for small businesses that want to answer customers faster and spend less time on repeat tasks. Book a free 30-min AI assessment.";
 
 export const metadata: Metadata = {
   title: "Portland AI Consultant for Small Businesses",
@@ -45,21 +46,6 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/portland-ai-consultant",
   },
-  keywords: [
-    "Portland AI consultant",
-    "AI consultant Portland Oregon",
-    "AI consulting Portland",
-    "business AI consulting Portland",
-    "AI workflow implementation Portland",
-    "business AI training Portland",
-    "Greater Portland AI consultant",
-    "small business AI consultant Portland",
-    "AI automation consultant Portland",
-    "Vancouver WA AI consultant",
-    "Beaverton AI consultant",
-    "Hillsboro AI consultant",
-    "Lake Oswego AI consultant",
-  ],
   openGraph: {
     title: "Portland AI Consultant for Small Businesses",
     description: pageDescription,
@@ -250,11 +236,7 @@ const jsonLd = {
       email: contactEmail,
       address: {
         "@type": "PostalAddress",
-        streetAddress: "1825 SW Broadway",
-        addressLocality: "Portland",
-        addressRegion: "OR",
-        postalCode: "97201",
-        addressCountry: "US",
+        ...businessAddress,
       },
       areaServed: greaterPortlandSchemaAreas,
       contactPoint: {
@@ -283,7 +265,7 @@ const jsonLd = {
         "@type": "ImageObject",
         url: `${siteUrl}/pacific-ai-tech/img/bridge.jpeg`,
       },
-      dateModified: "2026-12-02",
+      dateModified: "2026-12-03",
       inLanguage: "en-US",
       citation: evidence.map((item) => item.href),
     },
@@ -397,7 +379,7 @@ export default function PortlandAiConsultantPage() {
               </h1>
             </div>
             <div>
-              <p className="pat-assessment-offer">Free 30-min assessment</p>
+              <p className="pat-assessment-offer">Free 30-min AI assessment</p>
               <p className="pat-lede">
                 Find out how AI could help your team answer customers faster,
                 follow up on missed calls, or spend less time on paperwork.

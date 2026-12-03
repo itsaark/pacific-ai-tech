@@ -109,7 +109,7 @@ test("browser visitors retain the existing interactive site shell", async () => 
   assert.match(html, /self\.__next_f/);
 });
 
-test("homepage structured data identifies the company and both founders", async () => {
+test("homepage structured data identifies the company and its booking option", async () => {
   const html = await (await fetch(origin)).text();
   const blocks = [
     ...html.matchAll(
@@ -124,13 +124,46 @@ test("homepage structured data identifies the company and both founders", async 
   assert.equal(company?.name, "Pacific AI Tech");
   assert.equal(company?.url, "https://www.pacificaitech.com/");
   assert.ok(company?.description);
-  assert.equal(company?.founder?.length, 2);
-  for (const founder of company.founder) {
-    assert.equal(founder["@type"], "Person");
-    assert.ok(founder.name);
-    assert.ok(founder.url);
-    assert.ok(founder.sameAs);
-    assert.ok(founder.jobTitle);
+  assert.equal(company?.founder?.["@type"], "Person");
+  assert.equal(company.founder.name, "Aark Kodur");
+  assert.ok(company.founder.url);
+  assert.ok(company.founder.sameAs);
+  assert.ok(company.founder.jobTitle);
+  assert.equal(company.address.streetAddress, "1825 SW Broadway");
+  assert.equal(company.address.postalCode, "97201");
+  assert.equal(company.telephone, "+1-971-979-0077");
+  assert.equal(company.email, "hello@pacificaitech.com");
+  for (const name of [
+    "Multnomah County",
+    "Washington County",
+    "Clackamas County",
+    "Clark County",
+    "Salem, Oregon",
+    "Keizer, Oregon",
+  ]) {
+    assert.ok(company.areaServed.some((area) => area.name === name), name);
+  }
+  assert.equal(company.potentialAction["@type"], "ReserveAction");
+  assert.match(company.potentialAction.target, /^https:\/\//);
+  if (!process.env.NEXT_PUBLIC_SCHEDULER_URL) {
+    assert.equal(company.potentialAction.target, "https://calendly.com/aark-pacificaitech/30min");
+  }
+  assert.doesNotMatch(html, /<meta name="(?:keywords|next-size-adjust)"/);
+});
+
+test("the dental case study is linked and retired case studies return 404", async () => {
+  const dentalPath = "/case-studies/dental-practice-ai-voice-receptionist";
+  for (const pathname of ["/case-studies", "/services"]) {
+    const html = await (await fetch(origin + pathname)).text();
+    assert.ok(html.includes(`href="${dentalPath}"`), pathname);
+  }
+  for (const slug of [
+    "paragon-international-ai-purchase-order-automation",
+    "tampa-bay-paper-distributor-ai-operations",
+    "aspen-pest-control-ai-marketing-automation",
+  ]) {
+    const response = await fetch(`${origin}/case-studies/${slug}`);
+    assert.equal(response.status, 404, slug);
   }
 });
 
@@ -233,7 +266,14 @@ test("every sitemap page and machine-readable counterpart is available", async (
     ),
   ].map((match) => match[1] || "/");
   assert.ok(paths.length >= 10, "expected the sitemap to list public pages");
+  const lastModified = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(
+    (match) => match[1],
+  );
+  assert.equal(lastModified.length, paths.length);
+  assert.ok(lastModified.every((date) => /^\d{4}-\d{2}-\d{2}$/.test(date)));
+  assert.ok(new Set(lastModified).size > 1, "expected page-specific dates");
 
+  const descriptions = new Set();
   for (const pathname of paths) {
     const htmlResponse = await fetch(origin + pathname);
     assert.equal(
@@ -241,6 +281,12 @@ test("every sitemap page and machine-readable counterpart is available", async (
       200,
       pathname + " HTML should return 200",
     );
+    const html = await htmlResponse.text();
+    const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+    assert.ok(description, pathname + " should have a description");
+    assert.ok(!descriptions.has(description), pathname + " should have its own description");
+    descriptions.add(description);
+    assert.doesNotMatch(html, /<meta name="keywords"/);
 
     const negotiatedResponse = await fetch(origin + pathname, {
       headers: { Accept: "text/markdown" },

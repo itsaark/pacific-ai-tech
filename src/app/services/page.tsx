@@ -29,7 +29,7 @@ import {
 } from "@/lib/site";
 
 const pageDescription =
-  "AI consulting, workflow architecture, local-first deployment, and hands-on training for small businesses. See the systems Pacific AI Tech actually builds.";
+  "Explore AI services for small businesses, from sorting email and following up on invoices to drafting customer review replies. Get setup and team training.";
 
 export const metadata: Metadata = {
   title: "AI Solutions & Workflow Automation",
@@ -37,14 +37,6 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/services",
   },
-  keywords: [
-    "AI workflow automation",
-    "AI solutions for small business",
-    "AI agent deployment",
-    "small business AI consulting",
-    "AI training for business owners",
-    "local-first AI setup",
-  ],
   openGraph: {
     title: "AI Solutions & Workflow Automation",
     description: pageDescription,
@@ -150,9 +142,9 @@ export default function ServicesPage() {
               </h1>
             </div>
             <p className="pat-lede">
-              We study the week, design the stack, deploy it on your machines,
-              and stay until you can run it. Every engagement is custom-scoped.
-              The examples below are the ones clients tend to keep.
+              We look at what takes up your week, then build around the tasks
+              that will save you the most time. We set up the tools and teach
+              your team how to use them.
             </p>
           </div>
         </div>
@@ -215,7 +207,7 @@ export default function ServicesPage() {
           </div>
           <FramedImage
             src="/pacific-ai-tech/img/tulips.jpeg"
-            alt="Wooden Shoe tulip fields rendered in ASCII"
+            alt=""
             sizes="(max-width: 900px) 100vw, 50vw"
             className="pat-showcase-image"
           />
@@ -247,6 +239,13 @@ export default function ServicesPage() {
               </Card>
             ))}
           </div>
+          <Link
+            className="pat-source-link"
+            href="/case-studies/dental-practice-ai-voice-receptionist"
+          >
+            See how a dental practice handles calls with an AI receptionist
+            <ArrowUpRight aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
@@ -259,9 +258,9 @@ export default function ServicesPage() {
                 Bring the repeat task. We will map the first useful system.
               </h2>
               <p>
-                Case studies show how this looks inside a real business.
-                Portland-area owners should use the local page. Everyone else
-                in Oregon or Washington should use the regional page.
+                We work on-site in Greater Portland and nearby communities.
+                Virtual consulting is available across Oregon, Washington,
+                and Idaho.
               </p>
               <div className="pat-close-inline-links">
                 <Link className="pat-source-link" href="/case-studies">

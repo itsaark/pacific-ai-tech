@@ -2,10 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { Separator } from "@/components/ui/separator";
 import {
+  businessAddress,
   businessPhoneDisplay,
   businessPhoneHref,
   contactEmail,
 } from "@/lib/site";
+
+const { streetAddress, addressLocality, addressRegion, postalCode } =
+  businessAddress;
 
 export function SiteFooter() {
   return (
@@ -17,10 +21,10 @@ export function SiteFooter() {
             <br />
             Free your <span>weekends.</span>
           </div>
-          <div className="pat-foot-logo" aria-hidden="true">
+          <div className="pat-foot-logo">
             <Image
               src="/pacific-ai-tech/img/logo-pine.png"
-              alt=""
+              alt="Pacific AI Tech"
               width={225}
               height={512}
             />
@@ -30,7 +34,9 @@ export function SiteFooter() {
         <div className="pat-foot-colophon">
           <div className="pat-foot-note">
             <h2>Address</h2>
-            <address>1825 SW Broadway, Portland, OR 97201</address>
+            <address>
+              {streetAddress}, {addressLocality}, {addressRegion} {postalCode}
+            </address>
           </div>
           <div className="pat-foot-contact">
             <h2>Contact</h2>
@@ -39,7 +45,7 @@ export function SiteFooter() {
           </div>
           <div className="pat-foot-region">
             <h2>Region</h2>
-            <p>Oregon, Washington &amp; Idaho · virtual consulting · selected on-site work</p>
+            <p>Virtual in Oregon, Washington &amp; Idaho · on-site in Greater Portland and nearby communities</p>
           </div>
         </div>
         <div className="pat-foot-bottom">

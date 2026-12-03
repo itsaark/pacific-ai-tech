@@ -17,7 +17,7 @@ export type CaseStudy = {
   services: string[];
   topics: string[];
   summary: string;
-  publishedDate?: string;
+  publishedDate: string;
   modifiedDate?: string;
   heroImage?: {
     src: string;
@@ -48,7 +48,7 @@ export const caseStudies: CaseStudy[] = [
     title: "AI dispatch automation for refrigerated trucking",
     seoTitle: "AI Dispatch Automation for Frostbox Logistics",
     metaDescription:
-      "How Pacific AI Tech helped Frostbox Logistics use a local Hermes agent to monitor Truckstop and DAT, draft bids, scout return loads, and keep owner approval.",
+      "See how Frostbox Logistics finds refrigerated freight, drafts bids, and scouts return loads while keeping the owner in charge of dispatch.",
     clientLabel: "Frostbox Logistics",
     clientUrl: "https://www.frostboxlogistics.com/",
     clientSchemaType: "Organization",
@@ -67,7 +67,7 @@ export const caseStudies: CaseStudy[] = [
       "Human approval workflow",
     ],
     topics: [
-      "Hermes AI agent",
+      "freight search automation",
       "Hadley AI assistant",
       "Truckstop",
       "DAT",
@@ -78,17 +78,17 @@ export const caseStudies: CaseStudy[] = [
       "Pacific Northwest freight",
     ],
     publishedDate: "2026-06-15",
-    modifiedDate: "2026-06-16",
+    modifiedDate: "2026-12-03",
     heroImage: {
       src: "/pacific-ai-tech/img/case-studies/frostbox-logistics-ascii.jpg",
-      alt: "ASCII-style image of a refrigerated truck under a Pacific Northwest sky",
+      alt: "A refrigerated truck under a Pacific Northwest sky",
       width: 1800,
       height: 1040,
       caption:
         "Frostbox Logistics moves temperature-sensitive freight across Oregon, Washington, and the Pacific Northwest.",
     },
     summary:
-      "Frostbox Logistics is a solo-founder refrigerated trucking business in Oregon. Pacific AI Tech set up a local Hermes agent on a Mac mini to watch load-board opportunities, draft bids, negotiate in the founder's voice, and ask for approval before driver dispatch.",
+      "Frostbox Logistics finds loads, drafts bids, and scouts return freight from a computer in the office. The owner approves each load before the driver is notified.",
     metrics: [
       {
         value: "5-6 hrs",
@@ -100,7 +100,7 @@ export const caseStudies: CaseStudy[] = [
         value: "4-5 hrs",
         label: "between scheduled freight scans",
         detail:
-          "Hermes refreshes the load search throughout the day against the fleet's lanes, size constraints, and refrigerated freight requirements.",
+          "The dispatch assistant refreshes the load search throughout the day against the fleet's lanes, size constraints, and refrigerated freight requirements.",
       },
       {
         value: "Owner-approved",
@@ -112,11 +112,11 @@ export const caseStudies: CaseStudy[] = [
     challenge:
       "The founder was spending five to six hours a day searching load boards, sending bids, negotiating rates, checking driver routes, and trying to keep trucks from returning empty. The business needed more coverage without turning the owner into a full-time dispatcher.",
     approach: [
-      "Installed Hermes on a dedicated Mac mini so the dispatch workflow could run locally, under the founder's control.",
+      "Set up a dedicated Mac mini in the office to run load searches and prepare bids for the founder.",
       "Connected Truckstop and DAT, then constrained searches by Frostbox's refrigerated fleet, preferred lanes, and Pacific Northwest operating region.",
       "Encoded the founder's bidding and negotiation style into reusable agent instructions so emails sound like the operator, not a chatbot.",
-      "Connected route visibility from Motive's GPS and ELD system so Hermes can begin return-load searches before a truck reaches its destination.",
-      "Kept the final decision human: when a load is ready, Hermes sends the founder an iMessage approval request before driver details and paperwork move forward.",
+      "Connected route visibility from Motive's GPS and ELD system so the assistant can begin return-load searches before a truck reaches its destination.",
+      "Kept the final decision human: when a load is ready, the assistant sends the founder an iMessage approval request before driver details and paperwork move forward.",
     ],
     outcomes: [
       "Load discovery, first-pass bidding, follow-up emails, and return-load scouting now run as scheduled jobs throughout the day.",
@@ -135,21 +135,21 @@ export const caseStudies: CaseStudy[] = [
       {
         heading: "A local agent, not a replacement dispatcher",
         paragraphs: [
-          "Pacific AI Tech set up Hermes on a Mac mini inside the business instead of sending the workflow into another monthly software platform. The agent was taught the company's operating region, the fleet's constraints, and the founder's own negotiation habits.",
-          "Every few hours, Hermes checks available freight through Truckstop and DAT. It filters for the loads Frostbox can actually run, prepares bids, drafts negotiation emails, and keeps working the thread until there is something worth putting in front of the owner.",
+          "Pacific AI Tech set up a dispatch assistant on a Mac mini in the office and taught it the routes Frostbox runs, what the trucks can carry, and how the founder negotiates.",
+          "Every few hours, the assistant checks available freight through Truckstop and DAT. It filters for the loads Frostbox can actually run, prepares bids, drafts negotiation emails, and keeps working the thread until there is something worth putting in front of the owner.",
         ],
       },
       {
         heading: "The empty-mile problem",
         paragraphs: [
-          "The second half of dispatch starts before delivery. By reading location and route context from Motive, Hermes can see when a truck is nearing its destination and begin looking for return freight a day or two ahead of arrival.",
+          "The second half of dispatch starts before delivery. By reading location and route context from Motive, the assistant can see when a truck is nearing its destination and begin looking for return freight a day or two ahead of arrival.",
           "That matters for a small refrigerated carrier in Oregon and Washington. Empty miles are not just wasted fuel. They are time, driver capacity, and cold-chain equipment moving without a paying load.",
         ],
       },
       {
         heading: "The founder is still the founder",
         paragraphs: [
-          "The automation does not send a truck on its own. When the bid is ready and the paperwork is in motion, Hermes messages the founder on iMessage. He approves the load, and only then does the system notify the driver with pickup, destination, and load details.",
+          "The automation does not send a truck on its own. When the bid is ready and the paperwork is in motion, the assistant messages the founder on iMessage. He approves the load, and only then does the system notify the driver with pickup, destination, and load details.",
           "The result is not a founder removed from the business. It is a founder moved up a level: away from constant refresh-and-reply work, back toward judgment, relationships, and time with family.",
           "The founder calls his AI assistant Hadley. He texts and chats with Hadley so often that his family started wondering who this new person was and why he seemed busier than ever. The answer was simple: Hadley was making it possible for him to do more business while the load searches, drafts, follow-ups, and reminders kept moving in the background.",
         ],
@@ -164,7 +164,7 @@ export const caseStudies: CaseStudy[] = [
     title: "An AI assistant for a real estate workday",
     seoTitle: "AI Assistant for Kristi Blain Real Estate",
     metaDescription:
-      "How Pacific AI Tech helped Kristi Blain run Claude Cowork for listing research, client follow-up, Canva flyers, property PDFs, and transaction reminders.",
+      "See how real estate broker Kristi Blain tracks new listings, drafts open-house flyers, and keeps client follow-up and transaction deadlines organized.",
     clientLabel: "Kristi Blain",
     clientUrl: "https://www.zillow.com/profile/CEGkristi",
     clientSchemaType: "Person",
@@ -174,7 +174,7 @@ export const caseStudies: CaseStudy[] = [
     serviceLinkLabel:
       "Oregon and Washington AI consulting and workflow implementation",
     services: [
-      "Claude Cowork setup",
+      "Listing and client follow-up automation",
       "Real-estate listing research automation",
       "AskKit end-of-day workflow",
       "Client follow-up system",
@@ -193,23 +193,23 @@ export const caseStudies: CaseStudy[] = [
       "transaction reminders",
     ],
     publishedDate: "2026-06-16",
-    modifiedDate: "2026-06-16",
+    modifiedDate: "2026-12-03",
     heroImage: {
       src: "/pacific-ai-tech/img/case-studies/kristi-blain-real-estate-ai-assistant-ascii.jpg",
-      alt: "ASCII-style image of a red residential home representing real estate research and client work",
+      alt: "A red house with a covered porch",
       width: 1800,
       height: 1200,
       caption:
-        "Kristi Blain's Claude Cowork setup watches listings, gathers property context, and keeps client follow-up organized between showings.",
+        "Kristi Blain's assistant watches listings, pulls property records, and keeps client follow-up organized between showings.",
     },
     summary:
-      "Kristi Blain is a real estate broker in the Eugene and Coburg area. Pacific AI Tech helped her move from scattered tabs, notes, county records, reminders, and end-of-day memory work into a local Claude Cowork setup on a MacBook Pro.",
+      "Kristi Blain, a real estate broker in Eugene and Coburg, gets a daily listing brief and has client follow-ups, property records, and transaction deadlines organized on her laptop.",
     metrics: [
       {
         value: "Daily",
         label: "listing brief",
         detail:
-          "Claude Cowork reviews new homes in Kristi's areas of interest and turns them into a practical market brief.",
+          "The assistant reviews new homes in Kristi's areas of interest and turns them into a practical market brief.",
       },
       {
         value: "End of day",
@@ -227,18 +227,18 @@ export const caseStudies: CaseStudy[] = [
     challenge:
       "Kristi's best work happens away from the desk: showing homes, meeting buyers and sellers, following local inventory, checking county records, and remembering the small details that make a client feel heard. The problem was not a lack of effort. It was that the administrative work kept following her home.",
     approach: [
-      "Advised Kristi to move to a newer MacBook Pro so Claude Cowork could run efficiently on her own laptop.",
+      "Recommended a newer MacBook Pro so Kristi could run listing research and prepare client briefs on her own laptop.",
       "Set up a daily listing-research automation for the Eugene, Coburg, and surrounding areas she watches closely.",
       "Built an end-of-day AskKit workflow that captures people met, details learned, commitments made, and follow-up tasks.",
-      "Configured Claude Cowork to research properties through public county records, collect relevant documents, and organize reminders around key transaction dates.",
-      "Connected Claude Cowork to Kristi's Canva account so open-house flyer work can start from a listing request instead of a blank design file.",
+      "Set up searches of public county records, a way to collect the relevant documents, and reminders for key transaction dates.",
+      "Connected the assistant to Kristi's Canva account so open-house flyer work can start from a listing request instead of a blank design file.",
       "Taught Kristi how to use Dispatch while she is out showing homes so she can reach files and context on the MacBook running at home.",
     ],
     outcomes: [
       "Kristi starts the day with a sharper view of new listings instead of rebuilding the same search from scratch.",
       "Meeting notes and follow-up tasks are captured before the details fade.",
       "Property research, county records, document reminders, and important dates are organized into reviewable work instead of loose tabs and memory.",
-      "When Kristi needs an open-house flyer, Claude Cowork can pull the Zillow listing context, gather the house photos, prepare the Canva design, and leave Kristi to approve and order the print run.",
+      "When Kristi needs an open-house flyer, the assistant can pull the Zillow listing details, gather the house photos, prepare the Canva design, and leave Kristi to approve and order the print run.",
       "Remote access through Dispatch gives Kristi more room to be present with clients while her home laptop keeps the back-office context available.",
     ],
     narrative: [
@@ -252,21 +252,21 @@ export const caseStudies: CaseStudy[] = [
       {
         heading: "A laptop that remembers the market",
         paragraphs: [
-          "Pacific AI Tech first advised Kristi to upgrade to a newer MacBook Pro so Claude Cowork could run comfortably on her own machine. Then we set up the laptop to do the kind of watching that usually eats the first part of a workday.",
-          "Each day, Claude Cowork reviews new listings in the areas Kristi cares about and turns the search into a plain-language breakdown: what came on the market, what stands out, which homes may matter for active clients, and where a closer look is worth her time.",
+          "Pacific AI Tech helped Kristi choose a MacBook Pro and set it up to monitor new listings before her first showing.",
+          "Each day, the assistant reviews new listings in the areas Kristi cares about and turns the search into a plain-language breakdown: what came on the market, what stands out, which homes may matter for active clients, and where a closer look is worth her time.",
         ],
       },
       {
         heading: "The end-of-day check-in",
         paragraphs: [
           "The second workflow is less about listings and more about memory. At the end of the day, AskKit walks Kristi through who she met, what she learned, what each person may need next, and which loose ends should not be trusted to tomorrow morning.",
-          "During the week, Claude Cowork turns those notes into a structured PDF: client context, property research, pending tasks, documents to find, reminders to send, and dates that matter, including closing and other transaction milestones.",
+          "During the week, the assistant turns those notes into a structured PDF: client context, property research, pending tasks, documents to find, reminders to send, and dates that matter, including closing and other transaction milestones.",
         ],
       },
       {
         heading: "Research without the tab pile",
         paragraphs: [
-          "Real-estate research is often scattered across listing pages, county records, saved files, email threads, and calendar reminders. We taught Claude Cowork how Kristi likes that work gathered and formatted, then gave it access to the local file context it needs to keep research moving.",
+          "Real-estate research is often scattered across listing pages, county records, saved files, email threads, and calendar reminders. We showed the assistant how Kristi likes her research organized and connected the folders where she keeps her files.",
           "The setup helps with county property information, document retrieval, date reminders, and the kind of back-and-forth that can otherwise turn a client day into an administrative night.",
         ],
       },
@@ -274,13 +274,13 @@ export const caseStudies: CaseStudy[] = [
         heading: "A flyer that starts with the listing",
         paragraphs: [
           "Open-house marketing used to mean another small production cycle: find the listing, pull the right photos, open a design tool, lay out the flyer, check the details, and get it ready for print.",
-          "Now Claude Cowork is connected to Kristi's Canva account. When she needs a flyer, she can ask for it in plain language. The system knows the Zillow listing context, gathers the house imagery, builds the Canva design, and leaves Kristi with the part that should stay hers: review it, approve it, and order the printed flyers for the open house.",
+          "The assistant is connected to Kristi's Canva account. When she needs a flyer, she can ask for it in plain language. The system knows the Zillow listing context, gathers the house imagery, builds the Canva design, and leaves Kristi with the part that should stay hers: review it, approve it, and order the printed flyers for the open house.",
         ],
       },
       {
         heading: "Out with clients, still connected",
         paragraphs: [
-          "We also trained Kristi on Dispatch, so when she is away from the house showing homes or meeting clients, she can still reach the files and context on the MacBook Pro running Claude Cowork at home.",
+          "We also trained Kristi on Dispatch, so when she is away from the house showing homes or meeting clients, she can still reach the files and context on her MacBook Pro at home.",
           "That is the practical point of the system: not to replace her judgment, but to let the machine keep the trail warm while she is doing the work that actually requires her presence.",
         ],
       },
@@ -326,7 +326,7 @@ export const caseStudies: CaseStudy[] = [
     modifiedDate: "2026-08-11",
     heroImage: {
       src: "/pacific-ai-tech/img/case-studies/northbank-home-inspection-ai-automation-ascii.jpg",
-      alt: "ASCII-style image of a Northbank home inspector examining a house exterior from a ladder",
+      alt: "A home inspector examining a house exterior from a ladder",
       width: 1920,
       height: 1280,
       caption:
@@ -460,10 +460,10 @@ export const caseStudies: CaseStudy[] = [
       "Vancouver Washington dental practice",
     ],
     publishedDate: "2026-08-15",
-    modifiedDate: "2026-08-15",
+    modifiedDate: "2026-08-16",
     heroImage: {
       src: "/pacific-ai-tech/img/case-studies/dental-practice-ai-voice-receptionist-ascii.jpg",
-      alt: "ASCII-style image of a dentist and assistant treating a patient in a dental chair",
+      alt: "A dentist and assistant treating a patient in a dental chair",
       width: 1920,
       height: 1282,
       caption:

@@ -41,6 +41,13 @@ export const contactEmail = "hello@pacificaitech.com";
 export const businessPhone = "+1-971-979-0077";
 export const businessPhoneDisplay = "(971) 979-0077";
 export const businessPhoneHref = "tel:+19719790077";
+export const businessAddress = {
+  streetAddress: "1825 SW Broadway",
+  addressLocality: "Portland",
+  addressRegion: "OR",
+  postalCode: "97201",
+  addressCountry: "US",
+};
 
 export const businessId = `${siteUrl}/#business`;
 export const websiteId = `${siteUrl}/#website`;
@@ -81,7 +88,7 @@ export const regionalServiceClusters = [
     name: "Willamette Valley",
     state: "Oregon",
     delivery: "Virtual, with on-site work when the drive makes sense",
-    places: ["Eugene", "Salem", "Corvallis", "McMinnville", "Marion County", "Polk County", "Yamhill County"],
+    places: ["Eugene", "Salem", "Keizer", "Corvallis", "McMinnville", "Marion County", "Polk County", "Yamhill County"],
   },
   {
     name: "Central Oregon & the Gorge",
@@ -244,4 +251,4 @@ export const idahoSchemaAreas = [
 ];
 
 export const serviceDescription =
-  "Pacific AI Tech provides practical AI consulting, workflow implementation, AI agent deployment, and hands-on training for small businesses across Oregon, Washington, and Idaho. Work is available virtually throughout the region and on-site in selected communities. Every engagement is custom-scoped.";
+  "Pacific AI Tech helps small businesses use AI for routine work such as sorting email, following up on invoices, and drafting replies to reviews. Consulting is available virtually across Oregon, Washington, and Idaho, with on-site work in Greater Portland and selected nearby communities.";

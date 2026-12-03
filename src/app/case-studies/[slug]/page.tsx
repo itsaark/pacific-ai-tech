@@ -268,7 +268,7 @@ export default async function CaseStudyPage({ params }: Props) {
             <figure className="pat-case-hero-image">
               <Image
                 src={study.heroImage.src}
-                alt={study.heroImage.alt}
+                alt=""
                 width={study.heroImage.width}
                 height={study.heroImage.height}
                 sizes="(max-width: 900px) calc(100vw - 28px), 1240px"

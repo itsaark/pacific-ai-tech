@@ -268,7 +268,7 @@ export default async function BlogPostPage({ params }: Props) {
             <figure className="pat-case-hero-image">
               <Image
                 src={post.heroImage.src}
-                alt={post.heroImage.alt}
+                alt=""
                 width={post.heroImage.width}
                 height={post.heroImage.height}
                 sizes="(max-width: 900px) calc(100vw - 28px), 1240px"

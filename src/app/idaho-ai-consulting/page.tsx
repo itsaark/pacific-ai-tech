@@ -32,17 +32,6 @@ export const metadata: Metadata = {
   alternates: {
     canonical: idahoConsultingPath,
   },
-  keywords: [
-    "Idaho AI consulting",
-    "Idaho AI consultant",
-    "Boise AI consultant",
-    "Boise AI consulting",
-    "Idaho small business AI",
-    "Coeur d'Alene AI consultant",
-    "Idaho Falls AI consulting",
-    "Twin Falls AI consultant",
-    "virtual AI consulting Idaho",
-  ],
   openGraph: {
     title: pageTitle,
     description: pageDescription,
