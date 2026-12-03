@@ -24,6 +24,8 @@ declare global {
   }
 }
 
+const CALENDLY_INVITEE_TIMEOUT_MS = 2_000;
+
 export function GoogleMeasurementClient() {
   const pathname = usePathname();
   const previousPage = useRef<string | null>(null);
@@ -117,8 +119,14 @@ export function GoogleMeasurementClient() {
         if (parsed.inviteeUri) {
           // Resolve the invitee email server-side so enhanced conversions can
           // attach hashed first-party data before the conversion fires.
+          const controller = new AbortController();
+          const timeout = window.setTimeout(
+            () => controller.abort(),
+            CALENDLY_INVITEE_TIMEOUT_MS,
+          );
           void fetch(
             `/api/calendly-invitee?uri=${encodeURIComponent(parsed.inviteeUri)}`,
+            { signal: controller.signal },
           )
             .then((response) => (response.ok ? response.json() : null))
             .then((data: { email?: string | null } | null) => {
@@ -129,7 +137,10 @@ export function GoogleMeasurementClient() {
             .catch(() => {
               // The conversion is still recorded without user-provided data.
             })
-            .finally(fireConversion);
+            .finally(() => {
+              window.clearTimeout(timeout);
+              fireConversion();
+            });
         } else {
           fireConversion();
         }
