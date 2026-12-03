@@ -1890,6 +1890,13 @@ body {
   max-width: 14ch;
 }
 
+.pat-local-hero .pat-assessment-offer {
+  margin-bottom: 12px;
+  color: var(--moss-deep);
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 650;
+}
+
 .pat-local-actions {
   display: flex;
   flex-wrap: wrap;
@@ -2054,6 +2061,56 @@ body {
   background: var(--paper);
 }
 
+.pat-booking-embed-shell {
+  position: relative;
+  min-width: 0;
+}
+
+.pat-booking-loader {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-booking-sm);
+  padding: var(--space-booking-lg);
+  background: var(--color-booking-surface);
+  color: var(--color-booking-ink-soft);
+  font-family: var(--font-booking-body);
+  font-size: var(--text-booking-sm);
+  pointer-events: none;
+  transition: opacity 160ms ease, visibility 160ms ease;
+}
+
+.pat-booking-embed-shell[data-ready="true"] .pat-booking-loader {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.pat-booking-loader-mark {
+  width: var(--space-booking-md);
+  height: var(--space-booking-md);
+  border: var(--rule-booking-hairline) solid var(--color-booking-rule-strong);
+  border-top-color: var(--color-booking-accent);
+  border-radius: 50%;
+  animation: pat-booking-loader-spin 700ms linear infinite;
+}
+
+@keyframes pat-booking-loader-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pat-booking-loader,
+  .pat-booking-loader-mark {
+    transition: none;
+    animation: none;
+  }
+}
+
 .pat-booking-embed {
   display: block;
   width: 100%;
@@ -2061,6 +2118,10 @@ body {
   height: 760px;
   border: 0;
   background: var(--paper);
+}
+
+.pat-booking-embed > iframe {
+  display: block;
 }
 
 .pat-booking-fallback {
@@ -2234,6 +2295,15 @@ body {
 
 .pat-local-section-alt {
   background: var(--paper-deep);
+}
+
+.pat-local-section.pat-local-assessment {
+  padding-block: clamp(24px, 5vw, 64px);
+  scroll-margin-top: 112px;
+}
+
+.pat-local-assessment .pat-booking-fallback {
+  font-size: 13px;
 }
 
 .pat-local-section .pat-wrap > h2 {
@@ -2924,6 +2994,10 @@ body {
 
   .pat-site-head {
     position: static;
+  }
+
+  .pat-local-section.pat-local-assessment {
+    scroll-margin-top: 0;
   }
 
   .pat-header-brand-row {

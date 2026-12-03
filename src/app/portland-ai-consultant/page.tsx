@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, MapPin, Phone } from "lucide-react";
 
+import { BookingScheduler } from "@/components/booking-scheduler";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -16,7 +17,6 @@ import { SiteHeader } from "@/components/site-header";
 import { ConsultationForm } from "@/components/consultation-form";
 import { caseStudies } from "@/lib/case-studies";
 import {
-  bookingUrl,
   bookingPageUrl,
   businessPhone,
   businessPhoneDisplay,
@@ -25,16 +25,23 @@ import {
   contactEmail,
   greaterPortlandSchemaAreas,
   greaterPortlandServiceAreas,
+  portlandAssessmentId,
   regionalConsultingPath,
+  schedulerEmbedUrl,
+  schedulerProvider,
+  schedulerUrl,
   serviceDescription,
   siteUrl,
   websiteId,
 } from "@/lib/site";
 
+const assessmentLink = `#${portlandAssessmentId}`;
+const pageDescription =
+  "Portland AI consulting for small businesses that want to answer customers faster and spend less time on repeat tasks. Book a free 30-min assessment.";
+
 export const metadata: Metadata = {
   title: "Portland AI Consultant for Small Businesses",
-  description:
-    "Portland AI consultant helping small businesses automate workflows, implement AI tools, and train teams across Greater Portland, Vancouver, Beaverton, and nearby metro cities.",
+  description: pageDescription,
   alternates: {
     canonical: "/portland-ai-consultant",
   },
@@ -55,8 +62,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: "Portland AI Consultant for Small Businesses",
-    description:
-      "Business-only AI consulting, workflow implementation, and team training across Greater Portland, Vancouver, Beaverton, Hillsboro, and nearby cities.",
+    description: pageDescription,
     url: "/portland-ai-consultant",
     siteName: "Pacific AI Tech",
     type: "website",
@@ -72,84 +78,90 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Portland AI Consultant for Small Businesses",
-    description:
-      "Business-only AI consulting, workflow implementation, and team training for Greater Portland small businesses.",
+    description: pageDescription,
     images: ["/pacific-ai-tech/img/bridge.jpeg"],
   },
 };
 
 const services = [
   {
-    title: "AI workflow implementation",
+    title: "Spend less time on repeat tasks",
     description:
-      "We configure the agent stack that fits your company's approved computers, accounts, data, and operating workflow.",
+      "We set up tools that can sort incoming messages, draft replies, or update spreadsheets using the computers and accounts your business already approves.",
   },
   {
-    title: "Small business AI consulting",
+    title: "Pick a task worth automating",
     description:
-      "We turn vague AI ideas into concrete workflows for inboxes, files, spreadsheets, listings, reviews, invoices, and reports.",
+      "We look at where your team loses time and help you choose a manageable first project, from following up with customers to preparing invoices and reports.",
   },
   {
     title: "Owner and team training",
     description:
-      "Hands-on training teaches owners and teams how to prompt, approve, inspect, adjust, and stop business automations.",
+      "Your team practices using the tools on real work, including how to review drafts, change instructions, and pause the tools when needed.",
   },
 ];
 
 const requestPatterns = [
-  "Which repetitive business workflow is worth improving first?",
-  "Can an AI agent draft this work while our team keeps final approval?",
-  "How do we implement AI inside the tools and accounts our company already uses?",
-  "Can you train our team on a working system instead of giving a generic presentation?",
+  "Which task could save us the most time each week?",
+  "Can AI draft customer replies for our team to review before sending?",
+  "Can we do this with the tools our team already uses?",
+  "Can you train our team on the work we do every day?",
 ];
 
 const differentiators = [
   {
-    title: "Implementation fits your operating environment",
+    title: "Work with the tools you already use",
     description:
-      "We work with the company-approved computers, files, inboxes, browser tools, and accounts you already use instead of handing over a generic AI strategy deck.",
+      "We start with the computers, inboxes, files, and accounts your company already approves.",
   },
   {
-    title: "Coaching is part of the implementation",
+    title: "Know how to run it yourself",
     description:
-      "A useful AI engagement should end with the owner knowing how to prompt, approve, inspect, adjust, and stop the workflows without waiting on a developer.",
+      "We teach you how to check the work, make changes, and pause tasks on your own.",
   },
   {
-    title: "The first deliverable is concrete",
+    title: "See the plan and price up front",
     description:
-      "Your proposal names the first workflows, guardrails, training, handoff, support plan, timeline, and quote. The scope matches your business instead of forcing every client into the same package.",
+      "Your proposal explains what we’ll build, which steps your team will approve, how we’ll train and support you, how long it will take, and what it will cost.",
   },
 ];
 
-const featuredProof = caseStudies
-  .filter((study) =>
-    [
-      "northbank-home-inspection-ai-automation",
-      "dental-practice-ai-voice-receptionist",
-    ].includes(study.slug),
-  )
-  .map((study) => ({
-    title: study.clientLabel,
-    description: study.summary,
-    href: `/case-studies/${study.slug}`,
-    label: `Read the ${study.clientLabel} case study`,
-  }));
+const featuredProofDescriptions: Record<string, string> = {
+  "northbank-home-inspection-ai-automation":
+    "A solo home inspector can capture missed calls and answer questions about inspection reports while staying focused on the job.",
+  "dental-practice-ai-voice-receptionist":
+    "A Vancouver dental practice answers calls around the clock, books and reschedules visits, and directs urgent calls to staff.",
+};
+
+const featuredProof = caseStudies.flatMap((study) => {
+  const description = featuredProofDescriptions[study.slug];
+  if (!description) return [];
+
+  return [
+    {
+      title: study.clientLabel,
+      description,
+      href: `/case-studies/${study.slug}`,
+      label: `Read the ${study.clientLabel} case study`,
+    },
+  ];
+});
 
 const introCallSteps = [
   {
-    title: "Choose an available time",
+    title: "Bring one task that takes too much time",
     description:
-      "Our booking page shows current appointment availability immediately. You choose the time that works for your business.",
+      "Think of something your team does over and over, like replying to the same customer questions or copying numbers into reports.",
   },
   {
     title: "Meet with the founder",
     description:
-      "Aark will ask about the repeat work, the tools involved, what must stay human-approved, and what a useful outcome looks like.",
+      "Aark will ask how you do that task today, where you get stuck, and which steps your team needs to approve.",
   },
   {
     title: "Leave with a clear next step",
     description:
-      "We will tell you whether the workflow looks suitable for an engagement. If it does, the next step is a custom scope, timeline, and quote, not a surprise subscription.",
+      "Aark will tell you whether AI could help. If the project makes sense, we’ll outline what we can build, how long it would take, and what it would cost.",
   },
 ];
 
@@ -169,9 +181,9 @@ const evidence = [
     source: "U.S. Census Bureau",
   },
   {
-    title: "Risk controls belong inside the workflow.",
+    title: "Your team should stay in control.",
     description:
-      "The NIST AI Risk Management Framework emphasizes practical governance and measurement. We translate that into approvals, inspectable outputs, and clear stop points.",
+      "The NIST AI Risk Management Framework emphasizes checking how AI performs and managing its risks. We help your team review the work, approve important steps, and pause the tools when needed.",
     href: "https://airc.nist.gov/airmf-resources/airmf/",
     source: "National Institute of Standards and Technology",
   },
@@ -184,29 +196,29 @@ const faqs = [
       "Yes. Pacific AI Tech serves the Greater Portland metro, including Portland, Vancouver, Beaverton, Hillsboro, Tigard, Lake Oswego, West Linn, Gresham, Oregon City, Tualatin, Milwaukie, Happy Valley, Camas, Battle Ground, and Ridgefield, plus Multnomah, Washington, Clackamas, and Clark counties.",
   },
   {
-    question: "Is this AI consulting or AI implementation?",
+    question: "Can you set up the tools for us?",
     answer:
-      "Both. We help decide what should be automated, configure the business tools, build the first workflows, train the owner or team, and provide follow-up support when something needs adjustment.",
+      "Yes. We help you choose a task, set up the tools to handle it, and teach your team how to use them. We’re available for follow-up support if you need changes.",
   },
   {
-    question: "Can you implement AI on company-owned computers?",
+    question: "Can we run AI tools on computers we already own?",
     answer:
-      "Yes. We can implement local-first AI on client-owned business computers when practical, using tools such as Claude Cowork or Hermes Agent depending on the workflow and approved machine. The goal is a working business system the owner or team understands.",
+      "Yes, when your computers and the task are a good fit. We can set up tools to organize files, summarize documents, or draft replies on an approved business computer. We’ll show your team how to review the work and make changes.",
   },
   {
     question: "Do you offer business AI training in Portland?",
     answer:
-      "Yes. We provide practical AI workflow training for Portland-area owners and teams. Sessions are built around the business's real inboxes, documents, spreadsheets, listings, reviews, invoices, or reports instead of generic demos.",
+      "Yes. Portland-area owners and teams practice on work they already do, such as handling their inbox, updating listings, or preparing invoices and reports.",
   },
   {
     question: "Who is the best fit for this service?",
     answer:
-      "The strongest fit is a small operator with repeat computer work: real estate agents, restaurant owners, solo founders, trades, local shops, and service businesses that need practical AI implementation without managing technical infrastructure.",
+      "We work with small businesses that spend time on repeat tasks like answering customer questions, updating records, or sending follow-ups. That includes real estate agents, restaurants, trades, local shops, and solo owners.",
   },
   {
     question: "What makes Pacific AI Tech different from a general AI consultant?",
     answer:
-      "Pacific AI Tech focuses on implementation and coaching for Greater Portland small businesses. The work is not just advice: we configure the chosen tools, build the first workflows, teach the owner how to run them, and stay available for follow-up support.",
+      "We build tools with Greater Portland small businesses, teach owners how to run them, and stay available for follow-up support.",
   },
   {
     question: "Do you provide consumer computer repair or general tech support?",
@@ -216,7 +228,7 @@ const faqs = [
   {
     question: "Do you work with non-technical owners?",
     answer:
-      "Yes. The service is designed for non-technical operators who want practical AI workflows without managing infrastructure, terminal commands, or complex agent configuration alone.",
+      "Yes. We handle the setup and show you how to use the tools in your day-to-day work. No programming experience is needed.",
   },
   {
     question: "What if my business is in Eugene, Salem, Bend, Olympia, or Spokane?",
@@ -271,7 +283,7 @@ const jsonLd = {
         "@type": "ImageObject",
         url: `${siteUrl}/pacific-ai-tech/img/bridge.jpeg`,
       },
-      dateModified: "2026-08-12",
+      dateModified: "2026-12-02",
       inLanguage: "en-US",
       citation: evidence.map((item) => item.href),
     },
@@ -358,6 +370,10 @@ export default function PortlandAiConsultantPage() {
   const leadFormEnabled = Boolean(
     process.env.RESEND_API_KEY && process.env.LEAD_FROM_EMAIL
   );
+  const assessmentEmbedUrl = new URL(schedulerEmbedUrl);
+  if (schedulerProvider === "calendly") {
+    assessmentEmbedUrl.searchParams.set("hide_event_type_details", "1");
+  }
 
   return (
     <main className="pat-site">
@@ -367,35 +383,35 @@ export default function PortlandAiConsultantPage() {
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <SiteHeader bookingUrl={bookingUrl} />
+      <SiteHeader bookingUrl={assessmentLink} />
 
       <section className="pat-subpage-hero pat-local-hero" aria-labelledby="local-title">
         <div className="pat-wrap">
           <div className="pat-subpage-hero-grid">
             <div>
               <span className="pat-eyebrow">
-                Business-only AI consulting · Greater Portland
+                Greater Portland · Small businesses
               </span>
               <h1 id="local-title">
-                Portland AI consultant for small-business workflows.
+                Portland AI consultant for small businesses.
               </h1>
             </div>
             <div>
+              <p className="pat-assessment-offer">Free 30-min assessment</p>
               <p className="pat-lede">
-                We help small businesses in Portland, Vancouver, Beaverton,
-                Hillsboro, Lake Oswego, and nearby metro cities design AI
-                workflows, implement the right tools, and train the people who
-                will use them. Outside Greater Portland, use the Oregon and
-                Washington consulting page.
+                Find out how AI could help your team answer customers faster,
+                follow up on missed calls, or spend less time on paperwork.
+                We help small businesses across Greater Portland, including
+                Vancouver, Beaverton, Hillsboro, and Lake Oswego.
               </p>
               <div className="pat-local-actions">
                 <Button
-                  render={<a href={bookingUrl} />}
+                  render={<a href={assessmentLink} />}
                   nativeButton={false}
                   className="pat-btn pat-btn-primary"
                 >
                   <CalendarDays data-icon="inline-start" />
-                  Book a business AI consultation
+                  Choose a time
                 </Button>
                 <Button
                   render={<a href={businessPhoneHref} />}
@@ -413,6 +429,25 @@ export default function PortlandAiConsultantPage() {
       </section>
 
       <section
+        id={portlandAssessmentId}
+        className="pat-local-assessment pat-local-section pat-local-section-alt"
+        aria-labelledby="assessment-title"
+      >
+        <div className="pat-wrap">
+          <div className="pat-booking-calendar">
+            <div className="pat-booking-calendar-head">
+              <h2 id="assessment-title">Book your free assessment</h2>
+            </div>
+            <BookingScheduler
+              embedUrl={assessmentEmbedUrl.href}
+              provider={schedulerProvider}
+              schedulerUrl={schedulerUrl}
+            />
+          </div>
+        </div>
+      </section>
+
+      <section
         className="pat-local-section pat-local-section-alt"
         aria-labelledby="proof-title"
       >
@@ -422,8 +457,7 @@ export default function PortlandAiConsultantPage() {
               <span className="pat-eyebrow">Real work, visible proof</span>
             </div>
             <h2 id="proof-title">
-              Greater Portland client workflows, built and documented by the
-              people you will meet.
+              How local businesses save time with AI.
             </h2>
           </div>
           <div className="pat-who-grid pat-local-service-grid">
@@ -447,9 +481,8 @@ export default function PortlandAiConsultantPage() {
               </CardHeader>
               <CardContent>
                 <CardDescription>
-                  Aark Kodur brings software engineering
-                  experience from Amazon to practical AI deployments for
-                  Pacific Northwest businesses.
+                  Aark Kodur brings software engineering experience from
+                  Amazon to building tools for Pacific Northwest businesses.
                 </CardDescription>
                 <Link className="pat-source-link" href="/about#founders">
                   Meet Aark
@@ -465,10 +498,10 @@ export default function PortlandAiConsultantPage() {
         <div className="pat-wrap">
           <div className="pat-section-head">
             <div>
-              <span className="pat-eyebrow">Implementation, not just advice</span>
+              <span className="pat-eyebrow">Services</span>
             </div>
             <h2 id="services-title">
-              The useful kind of AI consulting ends with something running.
+              What we can help your team do.
             </h2>
           </div>
           <div className="pat-who-grid pat-local-service-grid">
@@ -493,7 +526,7 @@ export default function PortlandAiConsultantPage() {
               <span className="pat-eyebrow">What owners bring to the call</span>
             </div>
             <h2 id="requests-title">
-              A useful business AI engagement starts with a practical workflow.
+              What would you like to make easier?
             </h2>
           </div>
           <div className="pat-local-request-list">
@@ -539,9 +572,9 @@ export default function PortlandAiConsultantPage() {
                 Business AI consulting and team training across Greater Portland.
               </h2>
               <p>
-                We provide on-site workflow implementation across Multnomah,
-                Washington, Clackamas, and Clark counties when the drive makes
-                sense, and remote sessions when screen-share is the better fit.
+                We offer on-site setup across Multnomah, Washington, Clackamas,
+                and Clark counties when practical, plus remote sessions over
+                screen share.
               </p>
               <Link className="pat-source-link" href={regionalConsultingPath}>
                 Looking for Eugene, Salem, Bend, Olympia, or Spokane?
@@ -601,11 +634,8 @@ export default function PortlandAiConsultantPage() {
       <section className="pat-local-section" aria-labelledby="consultation-title">
         <div className="pat-wrap">
           <div className="pat-section-head">
-            <div>
-              <span className="pat-eyebrow">Your introductory consultation</span>
-            </div>
             <h2 id="consultation-title">
-              Know who you will meet, what we will discuss, and what comes next.
+              What to expect from your assessment.
             </h2>
           </div>
           <div className="pat-who-grid pat-local-service-grid">
@@ -652,24 +682,20 @@ export default function PortlandAiConsultantPage() {
           </div>
           <div className="pat-case-submit">
             <div>
-              <span className="pat-eyebrow">Start with one business workflow</span>
-              <h2>Bring the repeat task. We will map the first useful workflow.</h2>
+              <h2>Start with one task you’d like to make easier.</h2>
               <p>
-                Tell us what your team repeats, where the information lives,
-                and what must remain human-approved. The booking calendar shows
-                current appointment availability immediately. If you prefer
-                phone, call <a href={businessPhoneHref}>{businessPhoneDisplay}</a>.
-                If you prefer email, include your business and workflow so the
-                founder can review the fit; the calendar is the clearest view
-                of current availability.
+                Tell us what your team does today and which steps you want to
+                keep in your hands. You can also call{" "}
+                <a href={businessPhoneHref}>{businessPhoneDisplay}</a> or email{" "}
+                <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
               </p>
             </div>
             <Button
-              render={<a href={bookingUrl} />}
+              render={<a href={assessmentLink} />}
               nativeButton={false}
               className="pat-btn pat-btn-primary"
             >
-              Schedule a business consultation
+              Book a free assessment
               <ArrowRight data-icon="inline-end" />
             </Button>
           </div>

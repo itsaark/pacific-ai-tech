@@ -46,6 +46,8 @@ export const businessId = `${siteUrl}/#business`;
 export const websiteId = `${siteUrl}/#website`;
 
 export const portlandConsultingPath = "/portland-ai-consultant";
+export const portlandAssessmentId = "book-assessment";
+export const portlandAssessmentPath = `${portlandConsultingPath}#${portlandAssessmentId}`;
 export const regionalConsultingPath = "/oregon-washington-ai-consulting";
 export const idahoConsultingPath = "/idaho-ai-consulting";
 

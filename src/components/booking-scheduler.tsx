@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ReactDOM from "react-dom";
 import Script from "next/script";
 import { ExternalLink } from "lucide-react";
@@ -14,6 +14,17 @@ type BookingSchedulerProps = {
   provider: "calendly" | "google-calendar";
   schedulerUrl: string;
 };
+
+declare global {
+  interface Window {
+    Calendly?: {
+      initInlineWidget: (options: {
+        url: string;
+        parentElement: HTMLElement;
+      }) => void;
+    };
+  }
+}
 
 const CALENDLY_ORIGIN = "https://calendly.com";
 const CALENDLY_ASSETS_ORIGIN = "https://assets.calendly.com";
@@ -51,6 +62,7 @@ export function BookingScheduler({
   provider,
   schedulerUrl,
 }: BookingSchedulerProps) {
+  const calendlyContainer = useRef<HTMLDivElement>(null);
   const [isCalendlyReady, setIsCalendlyReady] = useState(
     provider !== "calendly",
   );
@@ -107,6 +119,12 @@ export function BookingScheduler({
             id="calendly-widget"
             src={CALENDLY_WIDGET_URL}
             strategy="afterInteractive"
+            onReady={() => {
+              const parentElement = calendlyContainer.current;
+              if (parentElement && !parentElement.querySelector("iframe")) {
+                window.Calendly?.initInlineWidget({ url: embedUrl, parentElement });
+              }
+            }}
           />
           <div
             className="pat-booking-embed-shell"
@@ -122,8 +140,9 @@ export function BookingScheduler({
               <span>Loading live availability…</span>
             </div>
             <div
+              ref={calendlyContainer}
               className="calendly-inline-widget pat-booking-embed"
-              data-url={embedUrl}
+              data-auto-load="false"
               aria-label="Pacific AI Tech consultation availability"
             />
           </div>

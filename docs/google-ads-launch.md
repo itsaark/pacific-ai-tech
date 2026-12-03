@@ -4,9 +4,10 @@ The website code is prepared for measurement and lead attribution without hard-c
 
 ## 1. Activate the completed-booking flow
 
-The website now sends every booking CTA to `/book`, where the configured
-Calendly event is embedded. Calendly checks the connected Google Calendar for
-conflicts and adds confirmed consultations to it.
+The Portland ads landing page embeds the configured Calendly event directly at
+`/portland-ai-consultant#book-assessment`. Other pages use `/book` for the same
+event. Calendly checks the connected Google Calendar for conflicts and adds
+confirmed consultations to it.
 
 The completed-appointment flow is active:
 

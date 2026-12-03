@@ -16,6 +16,7 @@ import {
   trackLeadFormSubmit,
   trackPhoneClick,
 } from "@/lib/analytics/google";
+import { portlandAssessmentPath } from "@/lib/site";
 
 declare global {
   interface Window {
@@ -40,6 +41,10 @@ export function GoogleMeasurementClient() {
       if (!link) return;
 
       const href = link.href;
+      const { pathname: destinationPath, hash } = new URL(
+        href,
+        window.location.origin,
+      );
       const placement = link.closest("header")
         ? "header"
         : link.closest("footer")
@@ -51,7 +56,8 @@ export function GoogleMeasurementClient() {
               : "body";
 
       if (
-        new URL(href, window.location.origin).pathname === "/book" ||
+        destinationPath === "/book" ||
+        `${destinationPath}${hash}` === portlandAssessmentPath ||
         href.startsWith("https://calendar.app.google/") ||
         href.startsWith("https://calendar.google.com/calendar/appointments/") ||
         href.startsWith("https://calendly.com/")
